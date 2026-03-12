@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>記念日認証システム</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .hidden { display: none; }
+        .fade-in { animation: fadeIn 0.5s ease-in-out; }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="bg-gray-50 flex flex-col items-center justify-center min-h-screen p-4 font-sans text-gray-800">
+
+    <div id="auth-card" class="w-full max-w-md bg-white rounded-2xl shadow-xl p-8">
+        <!-- パスワード入力画面 -->
+        <div id="login-section" class="space-y-6">
+            <div class="text-center">
+                <h1 class="text-xl font-bold mb-2">認証が必要です</h1>
+                <p class="text-lg text-blue-600 font-medium">
+                    俊太とあかりの結婚記念日は?
+                </p>
+            </div>
+
+            <div class="space-y-4">
+                <div>
+                    <input
+                        type="text"
+                        id="password-input"
+                        placeholder="半角数字4桁で入力"
+                        class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-200 transition-all"
+                        maxLength="4"
+                    >
+                    <p id="error-message" class="text-red-500 text-sm mt-2 text-center hidden">
+                        パスワードが正しくありません。
+                    </p>
+                </div>
+
+                <button
+                    onclick="checkPassword()"
+                    class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 rounded-lg shadow-md transition-colors active:transform active:scale-95"
+                >
+                    確認する
+                </button>
+            </div>
+        </div>
+
+        <!-- 成功時表示画面 -->
+        <div id="success-section" class="text-center space-y-6 hidden fade-in">
+            <div class="flex justify-center">
+                <div class="bg-green-100 p-3 rounded-full">
+                    <svg class="w-12 h-12 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                    </svg>
+                </div>
+            </div>
+            
+            <h2 class="text-2xl font-bold text-gray-900">認証に成功しました</h2>
+            
+            <div class="p-4 bg-blue-50 border border-blue-100 rounded-xl">
+                <a
+                    id="secret-link"
+                    href="https://drive.google.com/file/d/1IN4llfxq5P9JqGFumwfG4QfTOvh7Iyyb/view?usp=sharing"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="text-blue-700 font-bold text-lg underline break-all hover:text-blue-900 transition-colors"
+                >
+                    リンクをクリックして開く
+                </a>
+            </div>
+            
+            <p class="text-gray-500 text-sm">
+                上記のリンクをクリックしてアクセスしてください。
+            </p>
+        </div>
+    </div>
+
+    <footer class="mt-8 text-gray-400 text-xs text-center">
+        &copy; 2026 Anniversary Auth System
+    </footer>
+
+    <script>
+        const CORRECT_PASSWORD = '0117';
+
+        function checkPassword() {
+            const input = document.getElementById('password-input').value;
+            const loginSection = document.getElementById('login-section');
+            const successSection = document.getElementById('success-section');
+            const errorMessage = document.getElementById('error-message');
+            const passwordInput = document.getElementById('password-input');
+
+            if (input === CORRECT_PASSWORD) {
+                loginSection.classList.add('hidden');
+                successSection.classList.remove('hidden');
+                errorMessage.classList.add('hidden');
+            } else {
+                errorMessage.classList.remove('hidden');
+                passwordInput.value = '';
+                passwordInput.classList.add('border-red-500');
+                passwordInput.focus();
+            }
+        }
+
+        document.getElementById('password-input').addEventListener('keypress', function (e) {
+            if (e.key === 'Enter') {
+                checkPassword();
+            }
+        });
+    </script>
+</body>
+</html>
